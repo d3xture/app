@@ -9,7 +9,7 @@
 
 // // hello()
 
-// // task 2 
+// // task 2
 // // async function countdown() {
 // //     console.log("3");
 // //     // YOUR CODE HERE - wait 1 second
@@ -30,7 +30,6 @@
 // // }
 
 // // countdown();
-
 
 // //Task 3
 // // async function loading() {
@@ -53,7 +52,6 @@
 // // }
 
 // // loading();
-
 
 // // task 4
 // // async function broken() {
@@ -89,11 +87,11 @@
 //                 if(Math.random() > 0.2){
 //                     resolve("Data has been download")
 //                 }
-                 
+
 //                 else {
 //                     reject("Failed to retrive data.")
 //                 }
-                
+
 //             }, 2000)
 //         })
 //          console.log("Success", data)
@@ -107,7 +105,7 @@
 // async function makeCoffee(type) {
 //     try {
 //         console.log(`Starting to make ${type}...`);
-        
+
 //         const coffee = await new Promise((resolve, reject) => {
 //             setTimeout(() => {
 //                 // YOUR CODE HERE
@@ -121,7 +119,7 @@
 //                 }
 //             }, 3000);
 //         });
-        
+
 //         console.log(coffee);
 //     } catch (error) {
 //         console.log(error);
@@ -138,28 +136,28 @@
 // async function loadingBar() {
 //     console.log("Downloading file...");
 //     console.log("[          ] 0%");
-    
+
 //     await new Promise((resolve) => {
 //         setTimeout(() => {
 //             console.log("[██        ] 20%");
 //             resolve();  // Tell Promise we're done!
 //         }, 1000);
 //     });
-  
+
 //     await new Promise((resolve) => {
 //         setTimeout(() => {
 //             console.log("[████      ] 40%");
 //             resolve();
 //         }, 1000);
 //     });
- 
+
 //     await new Promise((resolve) => {
 //         setTimeout(() => {
 //             console.log("[██████    ] 60%");
 //             resolve();
 //         }, 1000);
 //     });
-    
+
 //     await new Promise((resolve) => {
 //         setTimeout(() => {
 //             console.log("[████████  ] 80%");
@@ -177,12 +175,11 @@
 
 // loadingBar();
 
-
 // task 3 - dice roll
 
 // async function rollDice() {
 //     console.log("Rolling dice...");
-    
+
 //     // YOUR CODE HERE:
 //     // Use try/catch
 //     try {
@@ -203,7 +200,7 @@
 //                     console.log(`You rolled a ${randomNumber}`)
 //                 }
 //             }, 1000);
-                
+
 //         })
 //         console.log(result)
 //     } catch (error) {
@@ -265,36 +262,34 @@
 // getPokemon("charizard")
 
 async function valorantAgents() {
-    try {
-    console.log("Fetching data...")
-    
-    const inputName = "Omen"
+  try {
+    console.log("Fetching data...");
 
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    const inputName = "Omen";
 
-    const response = await fetch(`https://valorant-api.com/v1/agents`)
-    const data = await response.json()
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    const response = await fetch(`https://valorant-api.com/v1/agents`);
+    const data = await response.json();
 
     // console.log(data)
-    const agent = data.data.find(a => a.displayName.toLowerCase() === inputName.toLowerCase())
-    if (agent){
-        console.log(`Loading ${inputName}'s data...`)
-        await new Promise(resolve => setTimeout(resolve, 1000))
-        console.log(`Loading ${inputName}'s data....`)
-        await new Promise(resolve => setTimeout(resolve, 2000))
-        console.log("Name:", agent.displayName)
-        console.log("Role:", agent.role.displayName)
-        console.log("Description:", agent.description)
+    const agent = data.data.find(
+      (a) => a.displayName.toLowerCase() === inputName.toLowerCase()
+    );
+    if (agent) {
+      console.log(`Loading ${inputName}'s data...`);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      console.log(`Loading ${inputName}'s data....`);
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      console.log("Name:", agent.displayName);
+      console.log("Role:", agent.role.displayName);
+      console.log("Description:", agent.description);
     } else {
-        console.log("Agent not found.")
+      console.log("Agent not found.");
     }
-    
-        
-    } catch (error) {
-        console.log("failed to get the data.")
-    }
-  
-    
+  } catch (error) {
+    console.log("failed to get the data.");
+  }
 }
 
-valorantAgents()
+valorantAgents();
